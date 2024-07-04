@@ -12,3 +12,5 @@ If you stick with a project to .NET Framework 4.6.2 and cannot wait, do the foll
 * Rebuild the solution or type `dotnet build` in your terminal
 
 Use the new NuGet packages with your project.
+
+This procedure is only required for the PDFsharp GDI or WPF build. The Core build relies on .NET Standard 2.0 anyway.
