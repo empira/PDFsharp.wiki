@@ -1,4 +1,4 @@
-# Welcome to the PDFsharp wiki
+## Welcome to the PDFsharp wiki
 
 You find the documentation of PDFsharp at [docs.pdfsharp.net](https://docs.pdfsharp.net/)
 
