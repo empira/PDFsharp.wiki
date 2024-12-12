@@ -48,3 +48,6 @@ else if (iid is ImageDataBitmap bmp)
 ```
 
 Both issues are discussed in issue 127.
+
+
+Issue should be resolved with PDFsharp 6.2.0 Preview 2.
