@@ -20,9 +20,9 @@ namespace PdfSharp.Pdf.Filters
         // Reference 1.7: 3.3.2  ASCII85Decode Filter / Page 69
         // Reference 2.0: 7.4.3  ASCII85Decode filter / Page 37
         // Wikipedia https://en.wikipedia.org/wiki/Ascii85
-        // Padding the input data to a multiple of 4 bytes for encoding resp.
-        // 5 bytes for decoding is well explained in the Wikipedia article.
-        // It may not intuitively utterly clear why it works.
+        // Padding the input data to a multiple of 4 bytes for encoding or
+        // 5 bytes for decoding respectively is well explained in the Wikipedia article.
+        // It may not be intuitively utterly clear why it works.
 
         // Rewritten March 2025.
 
@@ -35,15 +35,15 @@ namespace PdfSharp.Pdf.Filters
                 throw new ArgumentNullException(nameof(data));
 
             // Number of bytes in source data.
-            int sourceLength = data.Length;  // length == 0 is must not be treated as a special case.
+            int sourceLength = data.Length;  // length == 0 is not treated as a special case.
 
             // Number of 4 byte groups.
             int words = sourceLength / 4;
 
-            // Number of remaining bytes not a multiple of 4.
+            // Number of bytes modulo 4 (final padding group, if any).
             int rest = sourceLength - 4 * words;
 
-            // Number of for byte groups including an optional padding group.
+            // Number of four-byte groups including an optional padding group.
             int wordsPadded = words + (rest == 0 ? 0 : 1);
 
             // If rest != 0, the last block is padded and must not
@@ -143,7 +143,7 @@ namespace PdfSharp.Pdf.Filters
                 // PDF specs does not mention this case.
                 if (idx == 0 && sourceLength >= 2)
                 {
-                    // Here we do not expect any white space before or between
+                    // Here we do not expect any white-space before or between
                     // '<' and '~'.
                     if (ch == '<' && (char)data[1] == '~')
                     {
@@ -152,7 +152,7 @@ namespace PdfSharp.Pdf.Filters
                     }
                 }
 
-                // According to the specs skip white space.
+                // According to the specs skip white-space.
                 if (Lexer.IsWhiteSpace(ch))
                     continue;
 
@@ -183,7 +183,7 @@ namespace PdfSharp.Pdf.Filters
                 else if (ch == '~')
                 {
                     // We cannot expect that the next character is a '>'.
-                    // It can be some white space.
+                    // It can be some white-space.
                     tilde = true;
                 }
                 else
@@ -197,7 +197,7 @@ namespace PdfSharp.Pdf.Filters
             if (idx == sourceLength)
                 throw new ArgumentException("Illegal character.", nameof(data));
 
-            // Effective source length cleaned up by prefix, suffix, and white space.
+            // Effective source length cleaned up by prefix, suffix, and white-space.
             sourceLength = idxSrc;
 
             // Number of radix-85 digits.
@@ -245,7 +245,7 @@ namespace PdfSharp.Pdf.Filters
                 }
                 else
                 {
-                    // We already ensured above that there no 'z' and no white space is in the next 5 radix-85 digits.
+                    // We already ensured above that there is no 'z' and no white-space in the next 5 radix-85 digits.
                     // Using '!!!!!' instead of 'z' is not treated as an error.
                     var value =
                       (long)(source[idx++] - '!') * (85 * 85 * 85 * 85) +  // Interesting: Without parentheses the compiler 
@@ -277,4 +277,5 @@ namespace PdfSharp.Pdf.Filters
         }
     }
 }
+
 ```
