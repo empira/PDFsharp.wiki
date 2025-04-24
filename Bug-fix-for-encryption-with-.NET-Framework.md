@@ -9,7 +9,7 @@ Problem description:
 .NET 6 and higher re-initalize the `HashAlgorithm` instance after executing `TransformFinalBlock`, but .NET 4.6.2 does not.  
 Fix is calling `Initialize` manually after calling `TransformFinalBlock`.
 
-Open the file "PdfEncryptionV1To4.cs", located method "void ComputeAndStoreEncryptionKey(byte[] documentId, byte[] paddedPassword, byte[] ownerValue, uint permissions)".
+Open the file "PdfEncryptionV1To4.cs", locate method "void ComputeAndStoreEncryptionKey(byte[] documentId, byte[] paddedPassword, byte[] ownerValue, uint permissions)".
 
 ```c#
         void ComputeAndStoreEncryptionKey(byte[] documentId, byte[] paddedPassword, byte[] ownerValue, uint permissions)
