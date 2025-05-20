@@ -1,3 +1,6 @@
+Note: The fix shown here is included in PDFsharp 6.2.0, published May 19, 2025.  
+If you have to use an older PDFsharp version, you can incorporate this fix into your source code and compile.
+
 PDFsharp 6.1.1 does not parse object references with line feeds. PDF files created from Google Spreadsheets may contain line feeds within object references.
 
 The bug will be fixed with PDFsharp 6.2.0 Preview 1 coming soon.
