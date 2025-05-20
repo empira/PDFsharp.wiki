@@ -1,3 +1,6 @@
+Note: The fix shown here is included in PDFsharp 6.2.0, published May 19, 2025.  
+If you have to use an older PDFsharp version, you can incorporate this fix into your source code and compile.
+
 User michael-michalski reported a bug in the base-85 decoder ([see here](https://github.com/empira/PDFsharp/pull/245)). I found some more glitches in this rarely used code and decided to rewrite it. The new code will be part of the release of PDFsharp 6.2.
 
 Until then, here is the source code:
