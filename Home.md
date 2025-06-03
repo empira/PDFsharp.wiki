@@ -1,6 +1,13 @@
-## Welcome to the PDFsharp wiki
+## Welcome to PDFsharp
 
-You find the documentation of PDFsharp at [docs.pdfsharp.net](https://docs.pdfsharp.net/)
+### The PDFsharp websites
+
+Take a look at our new website at [pdfsharp.com](https://pdfsharp.com) and profit from our contract work and support offers.  
+With our **PDFsharp** and **MigraDoc** expertise we help you realize your project efficiently.
+ 
+The technical reference of PDFsharp can be found at [docs.pdfsharp.net](https://docs.pdfsharp.net).
+
+### The PDFsharp wiki
 
 We use this wiki for temporary information and hot fixes.
 
